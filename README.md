@@ -1,6 +1,8 @@
 # Carreras de Trineos
 
 > **Validación para tiendas de apps:** el resultado está en **[validacion.md](validacion.md)**.
+>
+> **Video:** [ver el tráiler del juego](https://utpl-my.sharepoint.com/:v:/g/personal/dnjimenez6_utpl_edu_ec/cQrXe6K-lKxET79izsOvDyCPEgUD1wkaXUYVGy1U4sTIhaxhvw)
 
 ![Salida de una carrera en Villa Nevada](docs/capturas/salida.jpg)
 
@@ -48,7 +50,7 @@ Es un proyecto universitario de Arquitectura de Software. Lo que demuestra es c�
 | <img src="docs/capturas/bosque-boreal.jpg" alt="Carrera en Bosque Boreal"><br>**Bosque Boreal** (nivel 3)<br>Noche cerrada bajo la aurora | <img src="docs/capturas/fabrica-de-dulces.jpg" alt="Carrera en Fábrica de Dulces"><br>**Fábrica de Dulces** (nivel 4)<br>Horquillas entre bastones gigantes |
 | <img src="docs/capturas/pico-ventisca.jpg" alt="Carrera en Pico Ventisca"><br>**Pico Ventisca** (nivel 5)<br>Subida, bajada y bolas de nieve gigantes | |
 
-También hay un [tráiler en video](Trailer%20Carreras%20de%20Trineos.mp4).
+**Video:** [ver el tráiler (1:28)](https://utpl-my.sharepoint.com/:v:/g/personal/dnjimenez6_utpl_edu_ec/cQrXe6K-lKxET79izsOvDyCPEgUD1wkaXUYVGy1U4sTIhaxhvw)
 
 ## Cómo funciona
 
