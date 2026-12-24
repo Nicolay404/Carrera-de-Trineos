@@ -6,7 +6,7 @@ Carreras de karts en la nieve con registro de tiempos. El teléfono guarda cada 
 - **Backend** (`backend/`): Rust, tres capas, PostgreSQL.
 - 5 circuitos, 6 competidores, joystick táctil, derrape, objetos y obstáculos.
 
-El diseño y sus motivos están en [arquitectura.md](arquitectura.md).
+El diseño y sus motivos están en [arquitectura.md](arquitectura.md). La revisión para tiendas de apps está en [validacion.md](validacion.md) y la política de privacidad, en [privacidad.md](privacidad.md).
 
 ## Requisitos
 
@@ -35,6 +35,19 @@ La app busca el servidor en `http://10.0.2.2:8080`, que es la PC vista desde el 
 
 - **Teléfono por USB:** ejecuta `adb reverse tcp:8080 tcp:8080` y usa `http://127.0.0.1:8080`. En modo avión sigue habiendo conexión por el cable, así que para la demo usa Wi-Fi.
 - **Teléfono por Wi-Fi:** usa la IP de la PC, por ejemplo `http://192.168.1.20:8080`. El firewall de Windows debe permitir el puerto 8080.
+
+Fuera de la red local, la app solo acepta servidores con `https://`.
+
+## Firmar la versión de release
+
+`flutter build apk --release` firma con la clave indicada en `mobile/android/key.properties`, que no se guarda en el repositorio. Sin ese archivo usa la clave de depuración: sirve para probar, no para publicar.
+
+```properties
+storeFile=C:/ruta/a/la/clave.jks
+storePassword=…
+keyAlias=upload
+keyPassword=…
+```
 
 ## Controles
 

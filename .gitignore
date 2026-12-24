@@ -2,3 +2,4 @@
 /backend/target
 node_modules/
 *.blend1
+.kotlin/

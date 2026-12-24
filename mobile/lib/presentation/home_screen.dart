@@ -5,6 +5,7 @@ import '../domain/models.dart';
 import 'app_controller.dart';
 import 'demo_sheet.dart';
 import 'leaderboard_screen.dart';
+import 'privacy_screen.dart';
 import 'race_screen.dart';
 import 'theme.dart';
 import 'track_shape.dart';
@@ -36,6 +37,11 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Carreras de Trineos', style: TextStyle(fontWeight: FontWeight.w900)),
         actions: [
+          IconButton(
+            tooltip: 'Política de privacidad',
+            icon: const Icon(Icons.privacy_tip_outlined),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PrivacyScreen())),
+          ),
           IconButton(
             tooltip: 'Herramientas de demo',
             icon: const Icon(Icons.tune),

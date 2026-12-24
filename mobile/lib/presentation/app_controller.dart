@@ -88,9 +88,16 @@ class AppController extends ChangeNotifier {
     }
   }
 
+  /// Sin cifrar solo se admite la red local, que es donde corre la demo.
+  static bool _isLocal(String host) =>
+      host == 'localhost' ||
+      RegExp(r'^(127|10)(\.\d{1,3}){3}$|^192\.168(\.\d{1,3}){2}$|^172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2}$')
+          .hasMatch(host);
+
   static Uri? parseServer(String text) {
     final uri = Uri.tryParse(text.trim());
     if (uri == null || !{'http', 'https'}.contains(uri.scheme) || uri.host.isEmpty) return null;
+    if (uri.scheme == 'http' && !_isLocal(uri.host)) return null;
     return Uri(scheme: uri.scheme, host: uri.host, port: uri.hasPort ? uri.port : null);
   }
 

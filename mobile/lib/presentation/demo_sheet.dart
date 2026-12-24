@@ -48,7 +48,7 @@ class _DemoSheetState extends State<_DemoSheet> {
   Future<void> _saveServer() async {
     final uri = AppController.parseServer(_url.text);
     if (uri == null) {
-      setState(() => _error = 'Escribe algo como http://192.168.1.20:8080');
+      setState(() => _error = 'Usa https://, o http:// con una IP de tu red, como http://192.168.1.20:8080');
       return;
     }
     await _run(() async {
@@ -96,6 +96,7 @@ class _DemoSheetState extends State<_DemoSheet> {
             decoration: InputDecoration(
               labelText: 'Dirección del servidor',
               errorText: _error,
+              errorMaxLines: 3,
               border: const OutlineInputBorder(),
             ),
           ),
