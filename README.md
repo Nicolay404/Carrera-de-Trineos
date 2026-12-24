@@ -1,12 +1,85 @@
 # Carreras de Trineos
 
-Carreras de karts en la nieve con registro de tiempos. El teléfono guarda cada vuelta aunque no haya red; cuando la hay, la sincroniza con un backend en Rust que valida, evita duplicados y calcula la clasificación.
+> **Validación para tiendas de apps:** el resultado está en **[validacion.md](validacion.md)**.
 
-- **App** (`mobile/`): Flutter + SQLite, con la carrera en 3D (three.js) incluida en la app.
-- **Backend** (`backend/`): Rust, tres capas, PostgreSQL.
-- 5 circuitos, 6 competidores, joystick táctil, derrape, objetos y obstáculos.
+![Salida de una carrera en Villa Nevada](docs/capturas/salida.jpg)
 
-El diseño y sus motivos están en [arquitectura.md](arquitectura.md). La revisión para tiendas de apps está en [validacion.md](validacion.md) y la política de privacidad, en [privacidad.md](privacidad.md).
+Carreras de Trineos es un juego de karts en la nieve para Android que registra el tiempo de cada vuelta. **Funciona sin conexión:** el teléfono guarda las vueltas al instante y, cuando hay red, las sincroniza con un servidor que las valida, evita duplicados y calcula la clasificación.
+
+Es un proyecto universitario de Arquitectura de Software. Lo que demuestra es cómo separar un sistema en capas y cómo hacer que una app no dependa de la red.
+
+**Contenido:** [Qué incluye](#qué-incluye) · [Capturas](#capturas) · [Cómo funciona](#cómo-funciona) · [Ejecutar](#ejecutar) · [API](#api) · [Pruebas](#pruebas) · [Demo en clase](#guion-de-demo-en-clase-unos-8-minutos)
+
+## Qué incluye
+
+**El juego**
+
+- 6 pilotos con su propio kart: Rocco (mapache), Canela (zorra), Boris (oso polar), Nina (coneja), Bruno (reno) y Pipo (pingüino).
+- 5 circuitos de dificultad creciente, con puentes, túneles y rampas.
+- Carreras de 3 vueltas contra 5 rivales controlados por la IA.
+- Joystick táctil, derrape con impulso y tres objetos: bola de nieve, menta y turbo.
+- Obstáculos: conos, vallas, muñecos de nieve, placas de hielo y bolas gigantes.
+
+**La app**
+
+- Registro de vueltas en SQLite, también en modo avión.
+- Leaderboard por circuito con puntos estilo F1 (25, 18, 15…), que se lee siempre del teléfono.
+- Botón **Sincronizar**, que envía lo pendiente y descarga los cambios.
+- Herramientas de demo para enseñar en clase el rechazo de tiempos imposibles y la protección contra duplicados.
+
+**El servidor**
+
+- API en Rust con PostgreSQL, que se levanta con un solo comando de Docker.
+- Rechaza vueltas de menos de 40 segundos y no guarda dos veces la misma.
+
+## Capturas
+
+### La app
+
+| Inicio | Leaderboard sin conexión | Herramientas de demo | Privacidad |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/capturas/inicio.jpg" width="200" alt="Pantalla de inicio con el selector de piloto y circuito"> | <img src="docs/capturas/leaderboard.jpg" width="200" alt="Clasificación con vueltas pendientes de sincronizar"> | <img src="docs/capturas/herramientas-demo.jpg" width="200" alt="Panel con las herramientas de demo"> | <img src="docs/capturas/privacidad.jpg" width="200" alt="Política de privacidad dentro de la app"> |
+
+### Los circuitos
+
+| | |
+| :---: | :---: |
+| <img src="docs/capturas/villa-nevada.jpg" alt="Carrera en Villa Nevada"><br>**Villa Nevada** (nivel 1)<br>Curvas amplias para aprender | <img src="docs/capturas/lago-espejo.jpg" alt="Carrera en Lago Espejo"><br>**Lago Espejo** (nivel 2)<br>Atardecer sobre placas de hielo |
+| <img src="docs/capturas/bosque-boreal.jpg" alt="Carrera en Bosque Boreal"><br>**Bosque Boreal** (nivel 3)<br>Noche cerrada bajo la aurora | <img src="docs/capturas/fabrica-de-dulces.jpg" alt="Carrera en Fábrica de Dulces"><br>**Fábrica de Dulces** (nivel 4)<br>Horquillas entre bastones gigantes |
+| <img src="docs/capturas/pico-ventisca.jpg" alt="Carrera en Pico Ventisca"><br>**Pico Ventisca** (nivel 5)<br>Subida, bajada y bolas de nieve gigantes | |
+
+También hay un [tráiler en video](Trailer%20Carreras%20de%20Trineos.mp4).
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  juego["Juego 3D<br/>three.js"] -- "tiempo de vuelta" --> app["App Flutter"]
+  app <--> local[("SQLite<br/>en el teléfono")]
+  app -- "Sincronizar" --> api["Backend Rust"]
+  api --> pg[("PostgreSQL")]
+```
+
+1. Al terminar una vuelta, la app le asigna un identificador único y la guarda como `pending`.
+2. Al sincronizar, el servidor revisa cada vuelta por separado.
+3. Las aceptadas pasan a `synced`. Las imposibles quedan como `rejected`, con el motivo a la vista.
+4. Si la red se corta y la app reenvía una vuelta, el servidor reconoce el identificador y no la duplica.
+
+El backend tiene tres capas: `presentation` (HTTP), `business` (reglas) y `persistence` (base de datos). Las reglas no dependen de las otras dos, y una prueba automática lo comprueba.
+
+| Parte | Tecnología | Carpeta |
+| --- | --- | --- |
+| App | Flutter y SQLite | [mobile/](mobile/) |
+| Juego | JavaScript y three.js, dentro de la app | [mobile/game/](mobile/game/) |
+| Backend | Rust, axum y sqlx | [backend/](backend/) |
+| Base de datos | PostgreSQL 17 en Docker | [docker-compose.yml](docker-compose.yml) |
+| Modelos 3D | Blender | [assets/](assets/) |
+
+### Documentación
+
+- [validacion.md](validacion.md): revisión de la app para tiendas y sus correcciones.
+- [arquitectura.md](arquitectura.md): decisiones de diseño, con diagramas.
+- [privacidad.md](privacidad.md): política de privacidad.
 
 ## Requisitos
 
@@ -17,7 +90,7 @@ El diseño y sus motivos están en [arquitectura.md](arquitectura.md). La revisi
 | App | Flutter 3.50 o posterior y Android SDK 36 |
 | Modificar el juego | Node 22 o posterior |
 
-En esta PC Flutter está en `C:\Users\Nicolay\flutter\bin` y no está en el PATH. Para usar los comandos de abajo en PowerShell: `$env:Path += ";$HOME\flutter\bin"`.
+Si `flutter` no está en el PATH, añádelo antes de usar los comandos de abajo. Por ejemplo, en PowerShell: `$env:Path += ";$HOME\flutter\bin"`.
 
 ## Ejecutar
 
