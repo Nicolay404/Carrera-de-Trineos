@@ -1,0 +1,31 @@
+name: carreras-trineos
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: trineos
+      # Credencial solo para desarrollo: la base no publica puertos fuera de Docker.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trineos}
+      POSTGRES_DB: trineos
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trineos -d trineos -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://trineos:${POSTGRES_PASSWORD:-trineos}@db:5432/trineos
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -1,0 +1,37 @@
+{
+  "drivers": [
+    { "id": "mapache", "name": "Rocco", "species": "Mapache", "number": "25", "color": "#cf2a27", "accent": "#2b7d3c" },
+    { "id": "zorra", "name": "Canela", "species": "Zorra", "number": "07", "color": "#1f78c8", "accent": "#f29a2e" },
+    { "id": "oso", "name": "Boris", "species": "Oso polar", "number": "88", "color": "#6a40b8", "accent": "#2fbfc6" },
+    { "id": "coneja", "name": "Nina", "species": "Coneja", "number": "14", "color": "#e8468e", "accent": "#7cc84a" },
+    { "id": "reno", "name": "Bruno", "species": "Reno", "number": "12", "color": "#1f8a45", "accent": "#e0a426" },
+    { "id": "pinguino", "name": "Pipo", "species": "Pingüino", "number": "03", "color": "#f2b01e", "accent": "#27324d" }
+  ],
+  "tracks": [
+    {
+      "id": "villa-nevada", "name": "Villa Nevada", "description": "Curvas amplias para aprender", "level": 1, "length": 1500, "theme": "dia", "seed": 11,
+      "hazards": { "cono": 5, "muneco": 2, "hielo": 1, "valla": 1, "bola": 0 },
+      "points": [[0,0,0],[0,60,0],[10,110,2],[50,135,3],[95,120,3],[105,80,2],[80,55,1],[85,15,0],[120,-15,0],[115,-60,1],[70,-75,2],[30,-60,1],[5,-40,0]]
+    },
+    {
+      "id": "lago-espejo", "name": "Lago Espejo", "description": "Atardecer sobre placas de hielo", "level": 2, "length": 1500, "theme": "atardecer", "seed": 23,
+      "hazards": { "cono": 2, "muneco": 1, "hielo": 7, "valla": 1, "bola": 0 },
+      "points": [[0,0,0],[-5,50,0],[15,95,1],[60,110,2],[95,90,1],[135,100,0],[165,70,0],[155,25,0],[120,5,1],[115,-35,2],[75,-55,1],[30,-45,0]]
+    },
+    {
+      "id": "bosque-boreal", "name": "Bosque Boreal", "description": "Noche cerrada bajo la aurora", "level": 3, "length": 1500, "theme": "noche", "seed": 37,
+      "hazards": { "cono": 2, "muneco": 5, "hielo": 2, "valla": 2, "bola": 1 },
+      "points": [[0,0,0],[0,45,1],[25,70,2],[20,110,4],[50,135,5],[85,115,4],[75,75,3],[100,50,2],[140,70,3],[165,40,4],[150,0,3],[110,-5,2],[85,-35,1],[100,-70,2],[60,-90,1],[20,-70,0],[-5,-35,0]]
+    },
+    {
+      "id": "fabrica-dulce", "name": "Fábrica de Dulces", "description": "Horquillas entre bastones gigantes", "level": 4, "length": 1500, "theme": "dulce", "seed": 53,
+      "hazards": { "cono": 5, "muneco": 1, "hielo": 1, "valla": 5, "bola": 1 },
+      "points": [[0,0,0],[0,80,0],[25,105,1],[50,80,2],[50,25,2],[75,0,1],[100,25,0],[100,90,0],[130,115,1],[160,90,2],[155,20,2],[140,-40,1],[95,-60,0],[45,-50,0],[10,-35,0]]
+    },
+    {
+      "id": "pico-ventisca", "name": "Pico Ventisca", "description": "Subida, bajada y bolas de nieve gigantes", "level": 5, "length": 1600, "theme": "ventisca", "seed": 71,
+      "hazards": { "cono": 1, "muneco": 2, "hielo": 3, "valla": 2, "bola": 6 },
+      "points": [[0,0,0],[10,50,3],[-10,95,8],[15,135,14],[60,140,20],[80,105,24],[60,70,22],[85,35,18],[130,50,14],[160,20,9],[145,-30,5],[100,-45,3],[60,-30,2],[30,-50,1],[5,-30,0]]
+    }
+  ]
+}
